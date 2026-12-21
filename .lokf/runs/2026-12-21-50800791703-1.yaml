@@ -1,0 +1,17 @@
+id: 50800791703-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:29:21Z'
+ended_at: '2026-12-21T12:39:39Z'
+commit: f3fa62f9461c23378e93ff24a16f3d08323936a8
+work_list: sha256:5cad9a0d98cf3a4bd8904c5ab404d19d4ead54d23a32f4b9e30724545c4689e0
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/oscal/actions/runs/50800791703/attempts/1
