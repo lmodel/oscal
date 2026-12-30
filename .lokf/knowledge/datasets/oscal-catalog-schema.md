@@ -24,23 +24,19 @@ sources:
   - id: oscal_catalog.yaml
     resource: src/oscal/schema/oscal_catalog.yaml
     title: the header, the subsets, the types and the Catalog classes
-  - id: readme.md
-    resource: README.md
-    title: the What it models section
   - id: changelog.md
     resource: CHANGELOG.md
     title: the Changed items
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:53:56Z"
-  revision: 57a6e461e82c2896a6fceb786029f75b32ec8668
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # OSCAL Catalog Schema
 
 `src/oscal/schema/oscal_catalog.yaml` is the module titled "OSCAL Control Catalog Model", with the id `https://w3id.org/lmodel/oscal/oscal_catalog`.[^oscal_catalog.yaml] Its `version` is `1.2.3`, its license Apache-2.0, and its `source` is NIST's JSON schema of the model, `http://csrc.nist.gov/ns/oscal/1.2.3/oscal-catalog-schema.json`. It imports only `linkml:types`, and every other module imports it. Its comments say that the core stays open, with no assumptions about a regime such as FedRAMP. Its `see_also` names NIST's page on the catalog, <https://pages.nist.gov/OSCAL/learn/concepts/layer/control/catalog/>.
 
-The README describes the catalog model as controls, their groups, parameters and parts.[^readme.md] `Catalog` is "A structured, organized collection of control information". It requires `uuid` and `metadata`, and also holds `params`, `controls`, `groups` and `back-matter`. `CatalogDocument` wraps one catalog as the root of a catalog document. It is a kind of `OscalDocument`, the schema's tree root, which is "A root wrapper for an OSCAL document, which may be of any OSCAL document type".
+The schema models the catalog as controls, their groups, parameters and parts.[^oscal_catalog.yaml] `Catalog` is "A structured, organized collection of control information". It requires `uuid` and `metadata`, and also holds `params`, `controls`, `groups` and `back-matter`. `CatalogDocument` wraps one catalog as the root of a catalog document. It is a kind of `OscalDocument`, the schema's tree root, which is "A root wrapper for an OSCAL document, which may be of any OSCAL document type".
 
 ## What else the module holds
 
@@ -54,5 +50,4 @@ The README says that every model shares OSCAL's metadata and back matter, which 
 It also defines the schema's shared types, such as `UUIDType`, `URIType`, `DateTimeWithTimezoneType`, `MarkupLineType` and `TokenType`, and the mixins `HasPropsAndLinks`, `OscalCommon`, `HasResponsibleRoles` and `HasResponsibleParties`. Its slot `class_` renders OSCAL's `class` key, because a slot named `class` makes the generated dataclasses invalid Python. CHANGELOG.md says that the OSCAL 1.2.3 values joined the enums of control status, location type and data-center class, among others, and that a control's status now admits other values.[^changelog.md]
 
 [^oscal_catalog.yaml]: src/oscal/schema/oscal_catalog.yaml, the header, the subsets, the types, the mixins, the class_ slot and the Catalog, CatalogDocument and OscalDocument classes
-[^readme.md]: README.md, the What it models section
-[^changelog.md]: CHANGELOG.md, the Changed items of the Unreleased section
+[^changelog.md]: CHANGELOG.md, the Changed items of the [0.1.0] section

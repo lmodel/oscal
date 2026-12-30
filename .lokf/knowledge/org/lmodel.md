@@ -14,7 +14,7 @@ sources:
     title: Development setup
   - id: readme.md
     resource: README.md
-    title: Documentation Website and Influences
+    title: Documentation Website
   - id: test_schema_rules.py
     resource: tests/test_schema_rules.py
     title: the comment above COPY
@@ -27,19 +27,19 @@ sources:
     title: the publisher key
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:53:56Z"
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # lmodel
 
 **lmodel** is the GitHub organization that holds this repository: `.copier-answers.yml` records `github_org: lmodel`, and CONTRIBUTING.md clones `https://github.com/lmodel/oscal.git`.[^copier-answers.yml] [^contributing.md] The README gives the documentation site's address as `https://lmodel.github.io/oscal`, and the schema's namespace is `https://w3id.org/lmodel/oscal/`.[^readme.md] The bundle's root `index.md` names lmodel as the bundle's publisher.
 
-The README says that the schema's module layout, release asset and governance files follow lmodel/slsa. `tests/test_schema_rules.py` reads the adapt copies that two other lmodel repositories release, slsa v0.7.0 and github-actions v0.1.0.[^test_schema_rules.py] NOTICE gives the copyright as 2026 Noel McLoughlin, whom `pyproject.toml` names as the author.[^notice]
+`tests/test_schema_rules.py` reads the adapt copies that two other lmodel repositories release, slsa v0.7.0 and github-actions v0.1.0.[^test_schema_rules.py] NOTICE gives the copyright as 2026 Noel McLoughlin, whom `pyproject.toml` names as the author.[^notice]
 
 The organization's page is <https://github.com/lmodel>.
 
 [^copier-answers.yml]: .copier-answers.yml, github_org
 [^contributing.md]: CONTRIBUTING.md, Development setup
-[^readme.md]: README.md, Documentation Website and Influences
+[^readme.md]: README.md, Documentation Website
 [^test_schema_rules.py]: tests/test_schema_rules.py, the comment above COPY
 [^notice]: NOTICE, the copyright line

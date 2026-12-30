@@ -21,8 +21,7 @@ sources:
     title: the item on the release in Releasing (maintainers)
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:48:58Z"
-  revision: d1a725f21db5654707e99bfab84907ce7d8f9769
+  at: "2026-12-30T13:14:16Z"
 status: draft
 ---
 
@@ -36,8 +35,8 @@ A person, or [Semantic release](semantic-release.md), dispatches it with an exis
 
 ## Its two jobs
 
-- **`pack`**, named "Validate and pack the bundle (read-only)", runs with `contents: read`. It compares the bundle's git tree at the tag with its tree at the newest other published release that carries a bundle. When the two match and `force` is not set, the run ends with a notice and packs nothing. Otherwise it validates the bundle and its relation targets, runs the conventions script, and packs `knowledge-<tag>-<name>.zip` with its `.sha256`. `<name>` is the repository's name unless the repository variable `KNOWLEDGE_RELEASE_NAME` sets another. Because `.lokf/justfile` names a domain schema, it also packs that file as `schema-<tag>-<name>.yaml` with its `.sha256`, and one Copilot skill zip for each instructions file in `.lokf/m365/`.
-- **`attach`**, named "Attach the zip to the release (privileged)", runs only when `pack` packed something, with `contents: write`, `id-token: write` and `attestations: write`. It runs no third-party packages, checks each file against its checksum, attests build provenance when the repository is public, and uploads the files to the release, replacing an earlier upload of the same name.
+- **`pack`**, named "Validate and pack the bundle (read-only)", runs with `contents: read`. It compares the bundle's git tree at the tag with its tree at the newest other published release that carries a bundle. When the two match and `force` is not set, the run ends with a notice and packs nothing. Otherwise it validates the bundle and its relation targets, runs the conventions script, and packs `knowledge-<tag>-<name>.zip` with its `.sha256`. `<name>` is the repository's name unless the repository variable `KNOWLEDGE_RELEASE_NAME` sets another. Because `.lokf/justfile` names a domain schema, it also packs that file as `schema-<tag>-<name>.yaml` with its `.sha256`. It packs an evidence table as `evidence-<tag>-<name>.tsv`, one row for each concept's `generated` record and each `verified` event, from `knowledge-report.sh evidence`. Once the repository variable `KNOWLEDGE_M365_ENABLED` is `true`, it also packs one Copilot skill zip for each instructions file in `.lokf/m365/`.
+- **`attach`**, named "Attach the zip to the release (privileged)", runs only when `pack` packed something, with `contents: write`, `id-token: write` and `attestations: write`. It runs no third-party packages, checks each file against its checksum, attests build provenance when the repository is public, keeps that attestation beside the files as `provenance-<tag>-<name>.intoto.jsonl`, and uploads the files to the release, replacing an earlier upload of the same name.
 
 The README says that a release carries the domain schema copy as `schema-<tag>-oscal.yaml`, on the terms CONTRIBUTING.md gives.[^readme.md] CONTRIBUTING.md says that the workflow attaches the schema copy and the bundle when the bundle changed, and that a release that changes only the schema needs a run with `force`.
 

@@ -33,7 +33,7 @@ sources:
     title: the rules on names and conventions
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:24:30Z"
+  at: "2026-12-30T13:14:16Z"
 status: draft
 ---
 
@@ -66,7 +66,7 @@ CONTRIBUTING.md asks contributors to keep names apart from LOKF's, slsa's and gi
 
 [^linkmllint.yaml]: .linkmllint.yaml, the comment and rules
 [^oscal_catalog.yaml]: src/oscal/schema/oscal_catalog.yaml, the comment on the class_ slot
-[^changelog.md]: CHANGELOG.md, the Changed items of the Unreleased section
+[^changelog.md]: CHANGELOG.md, the Changed items of the [0.1.0] section
 [^ai_covenant.md]: AI_COVENANT.md, the third item of A note specific to this project
 [^readme.md]: README.md, the Knowledge Trust Ladder (KTL) section
 [^lokf-oscal.yaml]: .lokf/schema/oscal.yaml, the last note, which lokf adapt wrote

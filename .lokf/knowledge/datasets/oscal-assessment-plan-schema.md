@@ -26,20 +26,16 @@ sources:
   - id: oscal_assessment_plan.yaml
     resource: src/oscal/schema/oscal_assessment_plan.yaml
     title: the header, the three subsets, the types and AssessmentPlan
-  - id: readme.md
-    resource: README.md
-    title: the What it models section
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:53:56Z"
-  revision: 57a6e461e82c2896a6fceb786029f75b32ec8668
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # OSCAL Assessment Plan Schema
 
 `src/oscal/schema/oscal_assessment_plan.yaml` is the module titled "OSCAL Assessment Plan Model", with the id `https://w3id.org/lmodel/oscal/oscal_assessment_plan`.[^oscal_assessment_plan.yaml] Its `version` is `1.2.3`, its license Apache-2.0, and its `source` is NIST's JSON schema of the model, `http://csrc.nist.gov/ns/oscal/1.2.3/oscal-ap-schema.json`. It imports `linkml:types` and the [catalog module](oscal-catalog-schema.md). Its `see_also` names NIST's page on the assessment plan, <https://pages.nist.gov/OSCAL/learn/concepts/layer/assessment/assessment-plan/>.
 
-The README describes the assessment plan and the assessment results together as what an assessment covers, and what it observed and found.[^readme.md] `AssessmentPlan` is "An assessment plan, such as those provided by a FedRAMP assessor". It requires `uuid`, `metadata`, `import-ssp` and `reviewed-controls`, and also holds `local-definitions`, `terms-and-conditions`, `assessment-subjects`, `assessment-assets`, `tasks` and `back-matter`. `AssessmentPlanDocument` wraps one plan as the root of an assessment plan document.
+The schema models the assessment plan as what an assessment covers.[^oscal_assessment_plan.yaml] `AssessmentPlan` is "An assessment plan, such as those provided by a FedRAMP assessor". It requires `uuid`, `metadata`, `import-ssp` and `reviewed-controls`, and also holds `local-definitions`, `terms-and-conditions`, `assessment-subjects`, `assessment-assets`, `tasks` and `back-matter`. `AssessmentPlanDocument` wraps one plan as the root of an assessment plan document.
 
 ## The classes other modules share
 
@@ -52,4 +48,3 @@ The module defines three subsets:
 So the component definition, system security plan, assessment results and POA&M modules import this module beside the catalog module. It also defines the types `NonNegativeIntegerType` and `PositiveIntegerType`.
 
 [^oscal_assessment_plan.yaml]: src/oscal/schema/oscal_assessment_plan.yaml, the header, the subsets, the types, AssessmentPlan and AssessmentPlanDocument
-[^readme.md]: README.md, the What it models section

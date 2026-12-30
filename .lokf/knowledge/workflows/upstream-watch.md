@@ -19,8 +19,7 @@ sources:
     title: the checks it makes
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:48:58Z"
-  revision: 9682284a2e351227aebe66a0fe34180d933ad8f8
+  at: "2026-12-30T13:14:16Z"
 status: draft
 ---
 
@@ -28,7 +27,7 @@ status: draft
 
 `.github/workflows/upstream-watch.yaml` is the workflow named "Upstream watch". A header comment says that it checks weekly what the repository is built from but does not control: NIST's OSCAL releases.[^upstream-watch.yaml] Nothing in a pull request can change them, so it runs on a schedule: every Monday at 07:00 UTC, after the knowledge workflows, and by hand.
 
-Its one job, `oscal-metaschema`, named "OSCAL metaschema copy is current and intact", runs on `ubuntu-latest` with `contents: read` and `issues: write`. It runs `scripts/check_upstream_release.py` with the job's token, using only Python's standard library, so the runner's Python is enough. The script compares `src/oscal/schema/metaschema/` with OSCAL's latest release and with the pinned tree. When the check fails, `.github/scripts/report-issue.sh` opens an issue titled "Upstream watch: OSCAL has changed", or comments on the open issue with that title. The body is the check's report, or a note that the check stopped before writing one, and a link to the run.[^report-issue.sh] So a weekly finding is one issue, and does not depend on anyone reading the run log.
+Its one job, `oscal-metaschema`, named "OSCAL metaschema copy is current and intact", runs on `ubuntu-latest` with `contents: read`, `issues: write` and `actions: read`, the last to read whether last week's scheduled run also met a source that did not answer. It runs `scripts/check_upstream_release.py` with the job's token, using only Python's standard library, so the runner's Python is enough. The script compares `src/oscal/schema/metaschema/` with OSCAL's latest release and with the pinned tree. The script exits 1 on a finding and 2 when a source merely did not answer; a lone exit 2 only warns, and `.github/scripts/report-issue.sh` counts it as a finding only once a source failed to answer in the week before too. On a finding, it opens an issue titled "Upstream watch: OSCAL has changed", or comments on the open issue with that title. The body is the check's report, or a note that the check stopped before writing one, and a link to the run.[^report-issue.sh] So a weekly finding is one issue, and does not depend on anyone reading the run log.
 
 [OSCAL metaschema copy](../datasets/metaschema-copy.md) says what the script compares, and [Move the upstream pins](../playbooks/update-upstream-pins.md) says what to do about the issue.
 
