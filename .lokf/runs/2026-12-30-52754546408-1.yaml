@@ -1,0 +1,30 @@
+id: 52754546408-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-30T12:56:47Z'
+ended_at: '2026-12-30T13:15:15Z'
+commit: 64a63e88873bb42cb47c53bac735e5834f13fae2
+work_list: sha256:e27b53d0a1d063ff15a64b897b5a6b14d1c63891a2426b37245d1a714ce3a2ca
+patch_file: sha256:e378f4192ec297329dd45157cdcb5492f11b0be27536dc04f576f9c316b2140e
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.80.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 0
+checks:
+- name: write-scope
+  result: success
+- name: pen
+  result: success
+- name: lokf-validate
+  result: success
+- name: conventions
+  result: success
+- name: provenance
+  result: success
+outcome: changed
+pull_request: 59
+url: https://github.com/lmodel/oscal/actions/runs/52754546408/attempts/1
