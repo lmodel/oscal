@@ -39,7 +39,7 @@ sources:
     title: the rule on example data
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:24:30Z"
+  at: "2026-12-30T13:14:16Z"
 status: draft
 ---
 
@@ -87,7 +87,7 @@ A comment says that the two neighbours are adapt copies that other lmodel reposi
 `just test` runs five recipes.[^justfile] `_test-schema` generates the project into `tmp/`. `_test-python` regenerates the Python models and runs pytest. `_test-examples` runs `linkml-run-examples` over `tests/data/valid/` and `tests/data/invalid/`, and writes what it converts into `examples/output/`, which git ignores. The other two come from `project.justfile`.[^project.justfile] `_test-linkml-validate` runs `linkml-validate` on every file in `valid/` and `invalid/` against the module that defines its class, or the umbrella, and on the CNCF fixtures with their keys rewritten. `test-luigi-carpio` checks the Luigi Carpio fixture. [Build and test](../workflows/main.md) runs `just test` on every pull request.
 
 [^data-readme.md]: tests/data/README.md, the folder list and Naming conventions
-[^changelog.md]: CHANGELOG.md, the Added items of the Unreleased section
+[^changelog.md]: CHANGELOG.md, the Added items of the [0.1.0] section
 [^test_data.py]: tests/test_data.py, the docstring, NON_FAILING_INVALID_FIXTURES and the test functions
 [^test_schema_rules.py]: tests/test_schema_rules.py, the seven test functions and the comment above COPY
 [^justfile]: justfile, the test, `_test-schema`, `_test-python` and `_test-examples` recipes

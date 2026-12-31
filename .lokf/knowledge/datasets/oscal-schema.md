@@ -42,7 +42,7 @@ sources:
     title: test_modules_share_the_oscal_namespace
   - id: changelog.md
     resource: CHANGELOG.md
-    title: the Unreleased section
+    title: the [0.1.0] section
   - id: lokf-justfile
     resource: .lokf/justfile
     title: the schema line
@@ -56,7 +56,7 @@ sources:
     title: the list of modules
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:24:30Z"
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # OSCAL Schema (top-level)
@@ -86,7 +86,7 @@ CHANGELOG.md says that each of the schema's 155 enums names the allowed-values l
 
 ## What the models record
 
-The README lists the eight models and their classes:
+Each module gives its model's record directly, as the dataset concepts above list them:
 
 - **Catalog** (`Catalog`): controls, their groups, parameters and parts.
 - **Profile** (`Profile`): a selection of controls from catalogs, and how it alters them.
@@ -110,7 +110,7 @@ The README lists the eight classes for Obsidian users to add to the *Known LOKF 
 [^config.public.mk]: config.public.mk, LINKML_SCHEMA_NAME and LINKML_SCHEMA_SOURCE_DIR
 [^readme.md]: README.md, the What it models and Knowledge Trust Ladder (KTL) sections
 [^test_schema_rules.py]: tests/test_schema_rules.py, test_modules_share_the_oscal_namespace
-[^changelog.md]: CHANGELOG.md, the Added and Changed items of the Unreleased section
+[^changelog.md]: CHANGELOG.md, the Added and Changed items of the [0.1.0] section
 [^lokf-justfile]: .lokf/justfile, the schema line
 [^project.justfile]: project.justfile, the comment above lokf_cmd and the lokf_adapt_roots line
 [^lokf-oscal.yaml]: .lokf/schema/oscal.yaml, the header and the last note

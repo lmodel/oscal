@@ -1,5 +1,31 @@
 # Change Log
 
+## 2026-12-30
+
+* **Added**: CodeQL (codeql.yml); `.github/workflows/.yml` gained this scanning workflow, which the bundle did not yet name.
+* **Added**: Scorecard (scorecard.yml); `.github/workflows/.yml` gained this scanning workflow, which the bundle did not yet name.
+* **Rewrite**: the workflow fires on one cron line per weekday at 05:17 UTC (KNOWLEDGE_LIBRARIAN_DAY or the repository's ID picks the day), not every Monday at 05:00 UTC, and runs six jobs, not three; it installs the ktl-librarian skill from the ktl pin in .lokf/pyproject.toml, not a TRUST_LADDER_SKILLS_REF tag. .github/workflows/knowledge-librarian.yaml now reads this way.
+* **Rewrite**: the workflow runs every day at 04:10 UTC, not every Monday, with four jobs (earlier, sync, lock, publish), not five; there is no review or push-workflows job, and the pin it moves is .lokf/pyproject.toml's ktl package, not a TRUST_LADDER_SKILLS_REF variable. .github/workflows/knowledge-sync.yaml now reads this way.
+* **Changed**: the registrar's weekly cron line fires at 06:17 UTC, not 06:00; and its validate job also checks the run records under .lokf/runs/. .github/workflows/knowledge-registrar.yaml says so.
+* **Changed**: the job also reads `actions: read`, and a source that merely did not answer is a finding only after two scheduled weeks running, not one. .github/workflows/upstream-watch.yaml and .github/scripts/report-issue.sh added this tolerance.
+* **Changed**: the workflow also triggers on SPEC.md and any exhibit.json, and builds ktl-website/ when website/ belongs to another site. .github/workflows/knowledge-website.yaml's on key and Find the site's folder step say so.
+* **Changed**: `pack` also packs an evidence table and gates the Copilot skills on KNOWLEDGE_M365_ENABLED, and `attach` keeps the build provenance beside the files. .github/workflows/knowledge-release.yaml added the evidence table, the M365 gate and the provenance file.
+* **Changed**: the knowledge-website CHANGELOG item cited here was promoted from Unreleased to the [0.1.0] section; the footnote now names it.
+* **Changed**: uv.lock now pins linkml and linkml-runtime 1.12.1, up from 1.11.1.
+* **Changed**: .github/workflows/ gained codeql.yml and scorecard.yml (eleven files now, not nine), and tests/test_watch.py joined the sources check_upstream_release.py's exit codes; the scrape map now names both.
+* **Changed**: README.md's per-model bullet list is gone, so the catalog's description now cites the schema module directly; the CHANGELOG item it also cites was promoted from Unreleased to the [0.1.0] section.
+* **Changed**: README.md's per-model bullet list is gone, so the profile's description now cites the schema module directly.
+* **Changed**: README.md's per-model bullet list is gone, so the component definition's description now cites the schema module directly.
+* **Changed**: README.md's per-model bullet list is gone, so the SSP's description now cites the schema module directly; the CHANGELOG item it also cites was promoted from Unreleased to the [0.1.0] section.
+* **Changed**: README.md's per-model bullet list is gone, so the assessment plan's description now cites the schema module directly.
+* **Changed**: README.md's per-model bullet list is gone, so the assessment results' description now cites the schema module directly.
+* **Changed**: README.md's per-model bullet list is gone, so the mapping collection's description now cites the schema module directly.
+* **Changed**: README.md's per-model bullet list is gone, so the POA&M's description now cites the schema module directly.
+* **Changed**: the top-level schema's Added/Changed CHANGELOG items were promoted from Unreleased to the [0.1.0] section; README.md's per-model bullet list is gone, so that section now points to the dataset concepts instead.
+* **Changed**: the example-count CHANGELOG item cited here was promoted from Unreleased to the [0.1.0] section.
+* **Changed**: the class_ rename and IRI-move CHANGELOG items cited here were promoted from Unreleased to the [0.1.0] section.
+* **Changed**: README.md dropped its Influences section and the lmodel/slsa module-layout claim with it; nothing else in the repository states that claim, so it is removed rather than restated unsourced.
+
 ## 2026-11-15
 
 * **Changed**: The concepts that state the project's Python floor or its test matrix say 3.11, since the project no longer supports Python 3.10.

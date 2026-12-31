@@ -59,7 +59,7 @@ sources:
   - resource: knowledge_bundle
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T02:47:22Z"
+  at: "2026-12-30T13:14:16Z"
 verified:
   - by: process:ktl-librarian
     at: "2026-10-29T01:19:01Z"
@@ -78,12 +78,12 @@ Each concept derived from a file or folder of this repository names it by its pa
 | `project.justfile` (the knowledge bundle recipes), `.lokf/schema/oscal.yaml`, `.lokf/justfile`, the README's Knowledge Trust Ladder (KTL) section | the domain schema section of `datasets/oscal-schema`, `explanations/element-names` | re-read the `--root` list, the `LOKF_CMD` note, the copy's header and last note, the `schema :=` line, the renamed classes and keys and the seven shared keys |
 | `README.md` (What it models, Influences, Mappings, Not modelled here), `docs/about.md`, `.linkmllint.yaml`, the `class_` comment in `oscal_catalog.yaml` | `explanations/scope-and-influences`, `explanations/element-names`, `references/nist-oscal` | re-read each section and comment |
 | `src/oscal/schema/metaschema/`, the OSCAL metaschema section of `NOTICE` | `datasets/metaschema-copy` | re-read the commit and release NOTICE names, and list the folder; the upstream watch compares the blobs weekly |
-| `scripts/check_upstream_release.py`, `.github/scripts/report-issue.sh` | `playbooks/update-upstream-pins`, `workflows/upstream-watch` | re-read `PINNED_TAG`, `PINNED_COMMIT`, `PINNED_PATH`, `ELSEWHERE`, the report's instructions and the issue title |
+| `scripts/check_upstream_release.py`, `.github/scripts/report-issue.sh`, `tests/test_watch.py` | `playbooks/update-upstream-pins`, `workflows/upstream-watch` | re-read `PINNED_TAG`, `PINNED_COMMIT`, `PINNED_PATH`, `ELSEWHERE`, the report's instructions, the issue title and the exit-code tests |
 | `justfile`, `.linkml/generators.yaml`, `project/`, `src/oscal/datamodel/`, `docs/schema/`, `docs/elements/`, `scripts/issues/`, `.pre-commit-config.yaml`, `.gitignore` | `datasets/generated-artefacts` | re-read the `gen-project`, `gen-python`, `gen-doc`, `_gen-yaml` and `gen-project-extended` recipes and the `excludes`; re-list `project/*/` |
 | `tests/data/`, `tests/test_data.py`, `tests/test_schema_rules.py`, `tests/neighbours/`, `examples/README.md`, the test recipes of `justfile` and `project.justfile` | `datasets/test-data`, `datasets/cncf-ai-benchmarks`, `datasets/luigi-carpio-component-definition`, `playbooks/validate-data` | re-count `valid/`, `invalid/` and `problem/`; re-read the naming rule, the tests, the comment on the neighbours, and each fixture's metadata, README and licence |
 | `CONTRIBUTING.md`, `.copier-answers.yml`, the `update`, `test` and `lint` recipes of `justfile` | `playbooks/regenerate-and-test` | confirm the setup, the checklist and the recipes |
 | `.releaserc.json`, `.github/scripts/changelog-release.mjs`, `CHANGELOG.md`, `pyproject.toml`, the Releasing section of `CONTRIBUTING.md` | `playbooks/release` | re-read the release rules, the commands, the baseline paragraph and the versioning settings |
-| the nine files in `.github/workflows/` | the nine `workflows/` concepts | re-read each file's `on` key and top-level `permissions`, and each job's id, `name`, `runs-on`, `permissions` and `environment` |
+| the eleven files in `.github/workflows/` | the eleven `workflows/` concepts | re-read each file's `on` key and top-level `permissions`, and each job's id, `name`, `runs-on`, `permissions` and `environment` |
 | `website/`, `lychee.toml`, `.markdownlint-cli2.jsonc` | `services/documentation-site`, `workflows/lint-and-docs` | re-read `site.toml`, `website/README.md` and the link check's exclusions |
 | `NOTICE`, `LICENSE`, the licence files of the metaschema copy and the Luigi Carpio fixture, the License sections of `README.md` and `CONTRIBUTING.md` | `policies/license-and-attribution` | re-read each third-party entry |
 | `SECURITY.md`, `.github/dependabot.yml` | `policies/security-policy` | re-read the table of surfaces and the settings not yet in force |

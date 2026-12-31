@@ -2,7 +2,7 @@
 type: Reference
 id: https://w3id.org/lmodel/oscal/knowledge/references/linkml
 title: LinkML
-description: "LinkML, the Linked Data Modeling Language the OSCAL schema is written in: the repository was built from linkml-project-copier v0.5.0, uv.lock pins linkml and linkml-runtime 1.11.1, and its recipes run LinkML's generators (gen-project, gen-pydantic, gen-doc, gen-java, gen-owl), linkml-lint, linkml-validate and linkml-run-examples; the tests record where the generated code falls short."
+description: "LinkML, the Linked Data Modeling Language the OSCAL schema is written in: the repository was built from linkml-project-copier v0.5.0, uv.lock pins linkml and linkml-runtime 1.12.1, and its recipes run LinkML's generators (gen-project, gen-pydantic, gen-doc, gen-java, gen-owl), linkml-lint, linkml-validate and linkml-run-examples; the tests record where the generated code falls short."
 resource: https://linkml.io/
 timestamp: "2026-08-05T00:00:00Z"
 about: []
@@ -35,7 +35,7 @@ sources:
     title: Not covered
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:56:26Z"
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # LinkML
@@ -44,7 +44,7 @@ The OSCAL schema is a LinkML schema: every schema file in `src/oscal/schema/` bi
 
 ## Versions
 
-`pyproject.toml` requires `linkml-runtime` 1.9.4 or later, and its `dev` group `linkml` 1.9.3 or later and `jsonschema`.[^pyproject.toml] `uv.lock` pins `linkml` 1.11.1 and `linkml-runtime` 1.11.1.[^uv.lock]
+`pyproject.toml` requires `linkml-runtime` 1.9.4 or later, and its `dev` group `linkml` 1.9.3 or later and `jsonschema`.[^pyproject.toml] `uv.lock` pins `linkml` 1.12.1 and `linkml-runtime` 1.12.1.[^uv.lock]
 
 ## The tools the recipes run
 

@@ -27,22 +27,17 @@ sources:
   - id: oscal_assessment_results.yaml
     resource: src/oscal/schema/oscal_assessment_results.yaml
     title: the header, the subset and AssessmentResults
-  - id: readme.md
-    resource: README.md
-    title: the What it models section
 generated:
   by: process:ktl-librarian
-  at: "2026-10-29T00:53:56Z"
-  revision: 7746495c7a27992c40ebd9cff16858020a82696e
+  at: "2026-12-30T13:14:16Z"
 ---
 
 # OSCAL Assessment Results Schema
 
 `src/oscal/schema/oscal_assessment_results.yaml` is the module titled "OSCAL Assessment Results Model", with the id `https://w3id.org/lmodel/oscal/oscal_assessment_results`.[^oscal_assessment_results.yaml] Its `version` is `1.2.3`, its license Apache-2.0, and its `source` is NIST's JSON schema of the model, `http://csrc.nist.gov/ns/oscal/1.2.3/oscal-ar-schema.json`. It imports `linkml:types`, the [catalog module](oscal-catalog-schema.md) and the [assessment plan module](oscal-assessment-plan-schema.md). Its `see_also` names NIST's page on the assessment results, <https://pages.nist.gov/OSCAL/learn/concepts/layer/assessment/assessment-results/>.
 
-The README describes the assessment plan and the assessment results together as what an assessment covers, and what it observed and found.[^readme.md] `AssessmentResults` is "Security assessment results, such as those provided by a FedRAMP assessor in a security assessment report". It requires `uuid`, `metadata`, `import-ap` and `results`, and also holds `local-definitions` and `back-matter`. `AssessmentResultsDocument` wraps one set of results as the root of an assessment results document.
+The schema models the assessment results as what an assessment observed and found.[^oscal_assessment_results.yaml] `AssessmentResults` is "Security assessment results, such as those provided by a FedRAMP assessor in a security assessment report". It requires `uuid`, `metadata`, `import-ap` and `results`, and also holds `local-definitions` and `back-matter`. `AssessmentResultsDocument` wraps one set of results as the root of an assessment results document.
 
 The module's one subset, `assessment_results`, holds the root document and its containers: `ImportAssessmentPlan`, `AssessmentResultsLocalDefinitions`, `Result`, `ResultLocalDefinitions`, `Attestation`, `AssessmentLog` and `AssessmentLogEntry`. The observations, findings and risks a result records are the assessment plan module's classes.
 
 [^oscal_assessment_results.yaml]: src/oscal/schema/oscal_assessment_results.yaml, the header, the subset and the classes
-[^readme.md]: README.md, the What it models section

@@ -30,7 +30,7 @@ sources:
     title: the Knowledge bundle section
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:08:14Z"
+  at: "2026-12-30T13:14:16Z"
 status: draft
 ---
 
@@ -64,7 +64,7 @@ Previewing needs bash, git and uv. Hugo and Pagefind come from PyPI, at the vers
 Change a page's words in the file it comes from: the README, a page under `docs/`, the schema, or a concept, which goes through the librarian and the curator like any other change to the bundle. Change the site's own values in `site.toml`, and its look in `assets/css/custom.css`, which is this repository's own.
 
 [^readme.md]: README.md, Documentation Website and the website item of Repository Structure
-[^changelog.md]: CHANGELOG.md, the last item under Added
+[^changelog.md]: CHANGELOG.md, the last item under the [0.1.0] section's Added list
 [^website-readme.md]: website/README.md, the list of page sources, Preview it and What to edit
 [^site.toml]: website/site.toml, the site's address, title and redirects
 [^lychee.toml]: lychee.toml, the comment above the site's address in exclude
